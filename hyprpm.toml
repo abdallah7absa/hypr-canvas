@@ -1,0 +1,9 @@
+[repository]
+name = "hypr-canvas"
+authors = ["abdallah7absa"]
+
+[hypr-canvas]
+description = "Infinite canvas for Hyprland: a lit dot grid, smooth zoom and pan, window snapping, a whiteboard and region actions"
+authors = ["abdallah7absa"]
+output = "hypr-canvas.so"
+build = ["make all"]

@@ -1,0 +1,13 @@
+# build output
+/build/
+*.so
+*.o
+*.d
+
+# editors and local files
+.vscode/
+.idea/
+*.swp
+*~
+.cache/
+compile_commands.json
