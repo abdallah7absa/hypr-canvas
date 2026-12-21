@@ -319,6 +319,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         themeLoad(true);
     }));
     s_listeners.push_back(ev.workspace.active.listen([](PHLWORKSPACE ws) {
+        canvasRebindWorkspace(ws); // a recreated workspace gets its canvas back
         // leaving a canvas: drop transient modes
         if (g_sel.state)
             selectCancel();

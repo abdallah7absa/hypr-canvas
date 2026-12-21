@@ -117,7 +117,7 @@ namespace hc {
         if (hex.size() != 6 && hex.size() != 8)
             return false;
         unsigned v = std::stoul(hex.substr(0, 6), nullptr, 16);
-        out        = CHyprColor{((v >> 16) & 0xFF) / 255.0, ((v >> 8) & 0xFF) / 255.0, (v & 0xFF) / 255.0, 1.0};
+        out        = CHyprColor(((v >> 16) & 0xFF) / 255.0, ((v >> 8) & 0xFF) / 255.0, (v & 0xFF) / 255.0, 1.0);
         if (hex.size() == 8)
             out.a = std::stoul(hex.substr(6, 2), nullptr, 16) / 255.0;
         return true;
@@ -190,11 +190,11 @@ namespace hc {
     }
 
     CHyprColor mixc(const CHyprColor& a, const CHyprColor& b, double t) {
-        return CHyprColor{lerp(a.r, b.r, t), lerp(a.g, b.g, t), lerp(a.b, b.b, t), lerp(a.a, b.a, t)};
+        return CHyprColor(lerp(a.r, b.r, t), lerp(a.g, b.g, t), lerp(a.b, b.b, t), lerp(a.a, b.a, t));
     }
 
     CHyprColor withA(const CHyprColor& c, double a) {
-        return CHyprColor{c.r, c.g, c.b, a};
+        return CHyprColor(c.r, c.g, c.b, a);
     }
 
     // ---------------------------------------------------------------- van Wijk & Nuij smooth zoom/pan

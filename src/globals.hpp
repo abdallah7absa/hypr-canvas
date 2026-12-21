@@ -288,6 +288,7 @@ namespace hc {
 
     // canvas operations
     void canvasToggle(PHLWORKSPACE ws, std::optional<bool> on = std::nullopt);
+    void canvasRebindWorkspace(PHLWORKSPACE ws);
     void canvasEnter(SCanvas* c);
     void canvasLeave(SCanvas* c);
     void canvasApplyCamera(SCanvas* c, bool force = false);

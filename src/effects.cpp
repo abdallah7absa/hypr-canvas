@@ -160,7 +160,7 @@ namespace hc {
                 s.life = rnd(1.1, 2.4);
                 s.r    = rnd(1.6, 3.8);
                 const double g = rnd(0.16, 0.42);
-                s.col  = CHyprColor{g * 1.05, g * 0.95, g * 0.95, 1};
+                s.col  = CHyprColor(g * 1.05, g * 0.95, g * 0.95, 1);
                 s.v    = Vector2D{rnd(-40, 40), rnd(-90, -15)} / z;
             } else if (k < 0.93) {
                 s.kind = PK_ASH;
@@ -855,7 +855,7 @@ namespace hc {
             p.glow      = 6;
             p.intensity = 1.0;
             p.time      = T + (double)((uintptr_t)w.get() % 97) * 0.37;
-            p.color     = CHyprColor{1.0, 0.22, 0.2, 0.95 * fade};
+            p.color     = CHyprColor(1.0, 0.22, 0.2, 0.95 * fade);
             p.additive  = true;
             drawPrim(ctx, p);
         };
@@ -900,7 +900,7 @@ namespace hc {
                 r.thick     = 1.6;
                 r.glow      = 8;
                 r.intensity = 0.8;
-                r.color     = CHyprColor{1.0, 0.15, 0.15, 0.7 * uu};
+                r.color     = CHyprColor(1.0, 0.15, 0.15, 0.7 * uu);
                 r.additive  = true;
                 drawPrim(ctx, r);
             }

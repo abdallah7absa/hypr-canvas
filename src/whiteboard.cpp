@@ -694,7 +694,7 @@ namespace hc {
 
     // ------------------------------------------------------------------ rendering
     static CHyprColor premul(const CHyprColor& c, double a) {
-        return CHyprColor{c.r * a, c.g * a, c.b * a, a};
+        return CHyprColor(c.r * a, c.g * a, c.b * a, a);
     }
 
     struct SDrawCtx {
@@ -1085,7 +1085,6 @@ namespace hc {
         };
         double       x = 10;
         const double B = 38, Y = 8, GAP = 3, SEP = 14;
-        int          n = 0;
         for (auto& t : tools) {
             SBarItem it;
             it.id    = t.id;
@@ -1096,7 +1095,6 @@ namespace hc {
             it.box   = CBox{x, Y, B, B};
             s_s.items.push_back(it);
             x += B + GAP;
-            ++n;
             if (t.t == T_ERASER || t.t == T_DIAMOND)
                 x += SEP - GAP;
         }
@@ -1763,20 +1761,6 @@ namespace hc {
         s_s.barDirty = true;
         damage();
         audioPlayClick(1.5);
-    }
-
-    static void loadImageFile(const std::string& path, const Vector2D& at) {
-        const std::string ws = s_s.wsName;
-        startWorker([path, at, ws]() {
-            cairo_surface_t* s = decodeImage(path);
-            runOnMain([s, path, at, ws]() {
-                if (!s) {
-                    uiHint("Couldn't open that image", 2.2, true);
-                    return;
-                }
-                insertImageSurface(s, path, at, ws);
-            });
-        });
     }
 
     static void addTextElement(const std::string& text, const Vector2D& at);

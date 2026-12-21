@@ -139,7 +139,7 @@ namespace hc {
             auto                         state = ctx.saveDrawState();
             auto&                        rd    = ctx.m_data;
             g_pHyprRenderer->bindFB(ctx, cw->snap);
-            rd.damage          = CRegion{0, 0, sc<int>(tex->m_size.x), sc<int>(tex->m_size.y)};
+            rd.damage          = CRegion(0, 0, tex->m_size.x, tex->m_size.y);
             rd.fbSize          = tex->m_size;
             rd.renderModif     = {};
             rd.transformDamage = false;
@@ -191,7 +191,7 @@ namespace hc {
         auto                         state = ctx.saveDrawState();
         auto&                        rd    = ctx.m_data;
         g_pHyprRenderer->bindFB(ctx, OUT);
-        rd.damage          = CRegion{0, 0, sc<int>(OUTCANVAS.w), sc<int>(OUTCANVAS.h)};
+        rd.damage          = CRegion(0, 0, OUTCANVAS.w, OUTCANVAS.h);
         rd.fbSize          = OUTCANVAS.size();
         rd.renderModif     = {};
         rd.transformDamage = false;

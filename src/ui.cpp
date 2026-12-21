@@ -378,7 +378,8 @@ namespace hc {
               << "cd \"$HOME\"\n"
               << "PROMPT=\"$(cat " << shellQuote(promptFile) << ")\"\n"
               << "rm -f " << shellQuote(promptFile) << "\n"
-              << "exec " << shellQuote(claude) << " --add-dir " << shellQuote(dir) << " \"$PROMPT\"\n";
+              // --add-dir takes several folders, so "--" must end it or the prompt is read as one
+              << "exec " << shellQuote(claude) << " --add-dir " << shellQuote(dir) << " -- \"$PROMPT\"\n";
         }
         std::filesystem::permissions(script, std::filesystem::perms::owner_all);
         if (c) {
@@ -933,7 +934,7 @@ namespace hc {
                 SPrim f;
                 f.mode  = PRIM_RRECT_FILL;
                 f.box   = R;
-                f.color = CHyprColor{1, 1, 1, 0.55 * (1 - u) * (1 - u)};
+                f.color = CHyprColor(1, 1, 1, 0.55 * (1 - u) * (1 - u));
                 drawPrim(ctx, f);
             }
         }

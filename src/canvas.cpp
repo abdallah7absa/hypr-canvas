@@ -517,6 +517,42 @@ namespace hc {
         log("canvas on: " + c->wsName + " windows=" + std::to_string(recs.size()));
     }
 
+    // Hyprland destroys an empty workspace when you leave it and makes a new one when you come
+    // back (it is never announced as created, so this runs whenever a workspace becomes
+    // active). Pick the old canvas up again by name, so the workspace keeps its mode (and its
+    // whiteboard) instead of collecting a fresh record every visit.
+    void canvasRebindWorkspace(PHLWORKSPACE ws) {
+        if (!ws || !g || ws->type() == Workspace::eWorkspaceType::SPECIAL)
+            return;
+        const std::string name = ws->addressableName();
+        for (auto& c : g->canvases) {
+            if (c->ws.lock() == ws)
+                return;
+        }
+        // a new workspace with this name means the old one is gone (its object may linger)
+        for (auto& c : g->canvases) {
+            if (c->wsName == name) {
+                c->ws            = ws;
+                c->wins.clear();
+                c->transition    = 0;
+                c->flight.active = false;
+                c->overview      = false;
+                if (c->active) {
+                    auto m = ws->m_monitor.lock();
+                    if (!m) {
+                        c->active = false;
+                        return;
+                    }
+                    c->cam = c->camApplied = c->camGoal = monCenter(m);
+                    c->zoom = c->zoomApplied = c->zoomGoal = 1.0;
+                    installCanvasAlgo(ws); // quietly: the workspace is empty, nothing to animate
+                    log("canvas back: " + name);
+                }
+                return;
+            }
+        }
+    }
+
     static void retile(SCanvas* c) {
         auto ws = c->ws.lock();
         auto m  = ws ? ws->m_monitor.lock() : nullptr;
