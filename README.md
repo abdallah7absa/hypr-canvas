@@ -314,13 +314,6 @@ Then delete the cloned folder. hyprpm users run `hyprpm remove hypr-canvas`.
   [Proscenium](https://github.com/SeungheonOh/proscenium/tree/webremote), a Wayland compositor
   whose scene is a React program, and by
   [this post on X](https://x.com/SeungheonO/status/2129703314170458282).
-- **[Hyprland](https://github.com/hyprwm/Hyprland)**: the compositor and plugin API this is
-  built on.
-- **[Omarchy](https://omarchy.org)**: the theme colours the canvas follows.
-- **[1€ Filter](https://gery.casiez.net/1euro/)** by Géry Casiez, Nicolas Roussel and Daniel
-  Vogel: smooths the whiteboard ink while you draw.
-- **[Abdallah-Ehab](https://github.com/Abdallah-Ehab)**: fixed the config check in the install
-  and uninstall scripts ([#1](https://github.com/abdallah7absa/hypr-canvas/pull/1)).
 
 ## License
 
