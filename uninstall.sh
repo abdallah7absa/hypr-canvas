@@ -54,7 +54,7 @@ fi
 
 # ---------------------------------------------------------------- 2. config block
 step "Removing autostart and key bindings"
-if [ -f "$CONF" ] && grep -qF "$BEGIN_MARK" "$CONF"; then
+if [ -f "$CONF" ] && grep -qF -- "$BEGIN_MARK" "$CONF"; then
     backup="$CONF.hypr-canvas-backup-$(date +%Y%m%d-%H%M%S)"
     cp "$CONF" "$backup"
     tmp="$(mktemp)"

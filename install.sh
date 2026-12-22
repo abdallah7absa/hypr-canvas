@@ -158,7 +158,7 @@ print_block() {
     printf '%s\n' "$block" | sed 's/^/        /'
 }
 
-if [ -f "$CONF" ] && grep -qF "$BEGIN_MARK" "$CONF"; then
+if [ -f "$CONF" ] && grep -qF -- "$BEGIN_MARK" "$CONF"; then
     info "already set up in $CONF"
 elif [ "$NO_CONFIG" = 1 ] || [ ! -f "$CONF" ]; then
     [ -f "$CONF" ] || info "no $CONF found"
