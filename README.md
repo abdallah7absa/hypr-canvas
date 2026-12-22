@@ -16,7 +16,10 @@ smart snapping and region actions built in.
 [Usage](#usage) •
 [Configuration](#configuration) •
 [Scripting](#scripting) •
-[Uninstalling](#uninstalling)
+[Uninstalling](#uninstalling) •
+[Credits](#credits)
+
+<img src="assets/hero.webp" alt="Switching a workspace to the infinite canvas, zooming, panning and flying to a window" width="100%">
 
 </div>
 
@@ -40,6 +43,24 @@ smart snapping and region actions built in.
   window to window and burns each one away to ash.
 - **Theme aware.** Follows your [Omarchy](https://omarchy.org) theme colours live when
   available, and uses a built-in dark palette otherwise.
+
+## Demo
+
+**Snapping.** Windows line up with their neighbours, with glowing guides.
+
+<img src="assets/snapping.webp" alt="Dragging windows until they snap to the edges of their neighbours" width="100%">
+
+**Region actions.** Select an area, then tile the windows inside it.
+
+<img src="assets/region.webp" alt="Selecting a region and tiling the windows inside it" width="100%">
+
+**Whiteboard.** Draw a rough shape and hold still to snap it.
+
+<img src="assets/whiteboard.webp" alt="Drawing shapes, an arrow and text on the whiteboard" width="100%">
+
+**Killing mode.** Closes every window, one comet at a time.
+
+<img src="assets/killing.webp" alt="Killing mode locking onto every window and burning them away" width="100%">
 
 ## Requirements
 
@@ -285,6 +306,21 @@ Then delete the cloned folder. hyprpm users run `hyprpm remove hypr-canvas`.
 - **The plugin was skipped at login**: a previous session ended while it was loading. Run
   `./load.sh` to load it again.
 - **Logs**: `$XDG_RUNTIME_DIR/hypr-canvas/hypr-canvas.log`.
+
+## Credits
+
+- **[Seungheon Oh](https://github.com/SeungheonOh)**: the background, the pointer light, the
+  region selection and the whiteboard are inspired by
+  [Proscenium](https://github.com/SeungheonOh/proscenium/tree/webremote), a Wayland compositor
+  whose scene is a React program, and by
+  [this post on X](https://x.com/SeungheonO/status/2129703314170458282).
+- **[Hyprland](https://github.com/hyprwm/Hyprland)**: the compositor and plugin API this is
+  built on.
+- **[Omarchy](https://omarchy.org)**: the theme colours the canvas follows.
+- **[1€ Filter](https://gery.casiez.net/1euro/)** by Géry Casiez, Nicolas Roussel and Daniel
+  Vogel: smooths the whiteboard ink while you draw.
+- **[Abdallah-Ehab](https://github.com/Abdallah-Ehab)**: fixed the config check in the install
+  and uninstall scripts ([#1](https://github.com/abdallah7absa/hypr-canvas/pull/1)).
 
 ## License
 
