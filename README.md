@@ -63,8 +63,8 @@ smart snapping and region actions built in.
 
 **Killing mode.** Closes every window, one comet at a time.
 
-<img src="[assets/killing.avif](https://github.com/user-attachments/assets/90482081-8da4-4987-8117-d9d5f5af796a
-)" alt="Killing mode locking onto every window and burning them away" width="100%">
+<img src="https://github.com/user-attachments/assets/90482081-8da4-4987-8117-d9d5f5af796a
+" alt="Killing mode locking onto every window and burning them away" width="100%">
 
 ## Requirements
 
