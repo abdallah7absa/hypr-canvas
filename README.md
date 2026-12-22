@@ -19,7 +19,7 @@ smart snapping and region actions built in.
 [Uninstalling](#uninstalling) •
 [Credits](#credits)
 
-<img src="assets/hero.webp" alt="Switching a workspace to the infinite canvas, zooming, panning and flying to a window" width="100%">
+<img src="assets/hero.avif" alt="Switching a workspace to the infinite canvas, zooming, panning and flying to a window" width="100%">
 
 </div>
 
@@ -48,19 +48,19 @@ smart snapping and region actions built in.
 
 **Snapping.** Windows line up with their neighbours, with glowing guides.
 
-<img src="assets/snapping.webp" alt="Dragging windows until they snap to the edges of their neighbours" width="100%">
+<img src="assets/snapping.avif" alt="Dragging windows until they snap to the edges of their neighbours" width="100%">
 
 **Region actions.** Select an area, then tile the windows inside it.
 
-<img src="assets/region.webp" alt="Selecting a region and tiling the windows inside it" width="100%">
+<img src="assets/region.avif" alt="Selecting a region and tiling the windows inside it" width="100%">
 
 **Whiteboard.** Draw a rough shape and hold still to snap it.
 
-<img src="assets/whiteboard.webp" alt="Drawing shapes, an arrow and text on the whiteboard" width="100%">
+<img src="assets/whiteboard.avif" alt="Drawing shapes, an arrow and text on the whiteboard" width="100%">
 
 **Killing mode.** Closes every window, one comet at a time.
 
-<img src="assets/killing.webp" alt="Killing mode locking onto every window and burning them away" width="100%">
+<img src="assets/killing.avif" alt="Killing mode locking onto every window and burning them away" width="100%">
 
 ## Requirements
 
